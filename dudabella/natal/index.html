@@ -159,6 +159,14 @@ img{display:block;max-width:100%}
 .late .promo-only{display:none!important}.full-only{display:none}.late .full-only{display:revert}
 @media(min-width:760px){.review img{max-width:640px}}
 .gallery.labeled{grid-template-columns:1fr 1fr}.gallery figure{margin:0}.gallery figcaption{margin-top:8px;text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--beige)}@media(min-width:760px){.gallery.labeled{grid-template-columns:repeat(4,1fr)}}
+.chooser{border:1px solid var(--gold);background:linear-gradient(160deg,#141210,#0b0a09);padding:24px 18px;margin:26px 0 0;scroll-margin-top:20px}
+.chooser h3{margin:0 0 4px;font-size:15px;letter-spacing:.18em}.chooser p.s{font-size:13px;color:#9aa19f;margin:0 0 14px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 18px}.opts.two{grid-template-columns:1fr 1fr}
+.opt{border:1px solid var(--line);background:transparent;color:var(--white);padding:14px 6px;font:600 13px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.opt small{display:block;font-weight:400;font-size:11px;letter-spacing:.04em;text-transform:none;color:#9aa19f;margin-top:3px}
+.opt[aria-pressed=true]{border-color:var(--gold-l);background:rgba(153,116,41,.22);color:var(--gold-l)}
+.sel-sum{text-align:center;font-size:13px;color:var(--beige);margin:4px 0 0}
+.btn.off{opacity:.45;pointer-events:none}
 </style>
 </head>
 <body>
@@ -180,7 +188,7 @@ img{display:block;max-width:100%}
       <div class="badge"><b>Retirada</b>24/12 ou 31/12, até 17h</div>
       <div class="badge hot"><b>Apenas 50</b>tortas disponíveis</div>
     </div>
-    <div class="cta-wrap"><a class="btn" data-cta href="#checkout">Garantir minha torta</a></div>
+    <div class="cta-wrap"><a class="btn" data-cta href="#escolher">Garantir minha torta</a></div>
     <div class="validity"><span class="promo-only">Preço de R$ 160 para pedidos até 10/12. </span>Pix, crédito ou débito.</div>
   </div>
 </section>
@@ -219,8 +227,23 @@ img{display:block;max-width:100%}
     <p class="full-only">Cerca de R$ 11 por pessoa para fechar a ceia com a sobremesa que todo mundo vai lembrar.</p>
   </div>
   <div class="scarcity"><i>⚠️</i>Apenas 50 tortas. Quando acabar, acabou.</div>
-  <div class="cta-wrap"><a class="btn" data-cta href="#checkout">Escolher meu sabor</a></div>
-  <div class="validity">Retirada em 24/12 ou 31/12, até 17h.</div>
+  <div class="chooser" id="escolher">
+    <div class="label">Monte seu pedido</div>
+    <h3>1. Escolha o sabor</h3>
+    <div class="opts" data-group="sabor">
+      <button type="button" class="opt" data-v="banoffee">Banoffee</button>
+      <button type="button" class="opt" data-v="avela">Avelã</button>
+      <button type="button" class="opt" data-v="morango">Morango</button>
+    </div>
+    <h3>2. Escolha a retirada</h3>
+    <div class="opts two" data-group="data">
+      <button type="button" class="opt" data-v="24">24/12<small>Natal · até 17h</small></button>
+      <button type="button" class="opt" data-v="31">31/12<small>Réveillon · até 17h</small></button>
+    </div>
+    <div class="cta-wrap"><a class="btn off" id="go" href="#escolher">Escolha sabor e data</a></div>
+    <p class="sel-sum" id="sum">Pagamento por Pix, crédito ou débito.</p>
+  </div>
+
 </div></section>
 
 <!-- AVALIAÇÃO -->
@@ -239,7 +262,7 @@ img{display:block;max-width:100%}
     <div class="label">Avaliação real do Google</div>
     <img src="assets/avaliacao.webp" alt="Avaliação 5 estrelas de cliente sobre o DudaBella no Google" loading="lazy">
   </div>
-  <div class="cta-wrap"><a class="btn" data-cta href="#checkout">Garantir minha torta agora</a></div>
+  <div class="cta-wrap"><a class="btn" data-cta href="#escolher">Garantir minha torta agora</a></div>
   <div class="validity">Apenas 50 tortas disponíveis.</div>
 </div></section>
 
@@ -258,7 +281,7 @@ img{display:block;max-width:100%}
     <div class="date"><b>24/12</b><span>Natal</span><small>retirada até 17h</small></div>
     <div class="date"><b>31/12</b><span>Réveillon</span><small>retirada até 17h</small></div>
   </div>
-  <div class="cta-wrap"><a class="btn" data-cta href="#checkout">Garantir minha torta</a></div>
+  <div class="cta-wrap"><a class="btn" data-cta href="#escolher">Garantir minha torta</a></div>
   <div class="validity">Somente retirada na loja. Não fazemos entrega.</div>
 </div></section>
 
@@ -320,21 +343,58 @@ img{display:block;max-width:100%}
   <p style="margin-top:18px;color:#6f7573">© 2026 DudaBella Restaurante.</p>
 </div></footer>
 
-<div class="mobile-bar"><div class="wrap"><div class="cta-wrap"><a class="btn" data-cta href="#checkout"><span>Garantir minha torta · <span data-price>R$ 160</span></span></a></div></div></div>
+<div class="mobile-bar"><div class="wrap"><div class="cta-wrap"><a class="btn" data-cta href="#escolher"><span>Garantir minha torta · <span data-price>R$ 160</span></span></a></div></div></div>
 <div class="spacer"></div>
 
 <script>
 (function(){
-  // Até 10/12/2026 23:59 (Brasília) vale R$ 160; depois, R$ 180.
-  var CHECKOUT_PROMO = "#checkout", CHECKOUT_FULL = "#checkout";
-  var late = Date.now() >= Date.parse("2026-12-11T00:00:00-03:00");
-  if (/[?&]preco=cheio/.test(location.search)) late = true;
-  function setLinks(u){ document.querySelectorAll("[data-cta]").forEach(function(a){ a.href = u; }); }
-  if (!late) { setLinks(CHECKOUT_PROMO); return; }
-  document.documentElement.classList.add("late");
-  document.querySelectorAll("[data-price]").forEach(function(e){ e.textContent = "R$ 180"; });
-  document.querySelectorAll("[data-pp]").forEach(function(e){ e.textContent = "11"; });
-  setLinks(CHECKOUT_FULL);
+  // Preço: até 10/12/2026 23:59 (Brasília) R$ 160; depois R$ 180.
+  var late = Date.now() >= Date.parse("2026-12-11T00:00:00-03:00") || /[?&]preco=cheio/.test(location.search);
+  if (late) {
+    document.documentElement.classList.add("late");
+    document.querySelectorAll("[data-price]").forEach(function(e){ e.textContent = "R$ 180"; });
+    document.querySelectorAll("[data-pp]").forEach(function(e){ e.textContent = "11"; });
+  }
+  // Links de compra da Yampi (produto 46847987), um por sabor + data de retirada.
+  var LINKS = {
+    "banoffee-24":"https://dudabela-restaurante.pay.yampi.com.br/r/TJEQQWLSK6",
+    "banoffee-31":"https://dudabela-restaurante.pay.yampi.com.br/r/NP0NH37ZFP",
+    "avela-24":"https://dudabela-restaurante.pay.yampi.com.br/r/JKUMSJJYH3",
+    "avela-31":"https://dudabela-restaurante.pay.yampi.com.br/r/DON1SNNGFN",
+    "morango-24":"https://dudabela-restaurante.pay.yampi.com.br/r/NFN67UKDJO",
+    "morango-31":"https://dudabela-restaurante.pay.yampi.com.br/r/CMIGOFXSU6"
+  };
+  var NOMES = {banoffee:"Banoffee", avela:"Avelã", morango:"Morango"};
+  var sel = {sabor:null, data:null}, go = document.getElementById("go"), sum = document.getElementById("sum");
+  var base = sum.textContent;
+  document.querySelectorAll(".opts").forEach(function(g){
+    g.addEventListener("click", function(ev){
+      var b = ev.target.closest(".opt"); if(!b) return;
+      g.querySelectorAll(".opt").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+      sel[g.dataset.group] = b.dataset.v; update();
+    });
+  });
+  function update(){
+    var price = late ? "R$ 180" : "R$ 160";
+    if (sel.sabor && sel.data) {
+      var u = LINKS[sel.sabor + "-" + sel.data];
+      var qs = location.search.replace(/^\?/, "");
+      go.href = u + (qs ? (u.indexOf("?") > -1 ? "&" : "?") + qs : "");
+      document.querySelectorAll(".mobile-bar [data-cta]").forEach(function(a){ a.href = go.href; });
+      go.classList.remove("off"); go.textContent = "Ir para o pagamento · " + price;
+      sum.textContent = "Torta de " + NOMES[sel.sabor] + " · retirada em " + sel.data + "/12, até 17h. " + base;
+    } else {
+      go.classList.add("off"); go.href = "#escolher";
+      go.textContent = !sel.sabor ? "Escolha o sabor" : "Escolha a data de retirada";
+    }
+  }
+  update();
+  // Atalho: clique na foto/cartão de um sabor já marca o sabor.
+  document.querySelectorAll(".card h3").forEach(function(h){
+    var k = {"Banoffee":"banoffee","Avelã":"avela","Morango":"morango"}[h.textContent.trim()];
+    if(!k) return; var c = h.closest(".card"); c.style.cursor = "pointer";
+    c.addEventListener("click", function(){ document.querySelector('.opts[data-group=sabor] .opt[data-v="'+k+'"]').click(); document.getElementById("escolher").scrollIntoView({behavior:"smooth"}); });
+  });
 })();
 </script>
 </body>
